@@ -1,4 +1,10 @@
 
 # Risks
-- Incorrect provider data leading to claim denials
-- Non-compliance with credentialing standards
+
+**Incorrect Provider Data**
+- Impact: High
+- Mitigation: Automated validation checks.
+
+**Credentialing Delays**
+- Impact: Medium
+- Mitigation: Use automated verification tools.

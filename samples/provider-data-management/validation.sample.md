@@ -1,4 +1,8 @@
 
 # Validation Rules
-- NPI must be valid and active
-- Credential expiration dates must be current
+
+**Validate NPI**
+- Criteria: Must be 10 digits and active in NPPES.
+
+**Credential Expiry Check**
+- Criteria: Expiry date must be greater than today.

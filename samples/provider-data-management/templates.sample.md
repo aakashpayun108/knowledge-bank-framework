@@ -1,4 +1,8 @@
 
 # Templates
-- Provider onboarding form template
-- Credentialing checklist template
+
+**Provider Onboarding Form**
+- Sections: Provider Name, NPI, Specialty, Location
+
+**Credentialing Checklist**
+- Sections: License Verification, Certification Check

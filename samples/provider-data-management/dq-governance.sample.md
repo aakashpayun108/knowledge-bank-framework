@@ -1,4 +1,10 @@
 
 # Data Quality & Governance
-- Accuracy checks for provider addresses
-- Timely updates for credential changes
+
+**Accuracy**
+- Target: ≥ 98%
+- Monitoring: Monthly
+
+**Completeness**
+- Target: ≥ 95%
+- Monitoring: Quarterly

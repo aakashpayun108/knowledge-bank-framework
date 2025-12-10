@@ -1,4 +1,8 @@
 
 # Compliance
-- HIPAA Privacy and Security Rules
-- State-specific credentialing regulations
+
+**HIPAA Privacy Rule**
+- Requirement: Encrypt PHI during transmission.
+
+**NCQA Credentialing Standards**
+- Requirement: Verify provider licenses and certifications.

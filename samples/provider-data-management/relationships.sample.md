@@ -1,5 +1,14 @@
 
 # Relationships
-- Provider → Specialty (1:N)
-- Provider → Location (1:N)
-- Provider → Credential (1:N)
+
+Provider → Specialty
+- Type: One-to-Many
+- Cardinality: 1:N
+
+Provider → Location
+- Type: One-to-Many
+- Cardinality: 1:N
+
+Provider → Credential
+- Type: One-to-Many
+- Cardinality: 1:N

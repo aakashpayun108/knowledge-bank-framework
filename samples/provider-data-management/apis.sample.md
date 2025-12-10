@@ -1,5 +1,12 @@
 
 # APIs
-- Provider Directory API
-- Credentialing API
-- Provider Search API
+
+**Provider Directory API**
+- Endpoint: /api/providers
+- Method: GET
+- Authentication: OAuth2
+
+**Credentialing API**
+- Endpoint: /api/credentialing
+- Method: POST
+- Authentication: API Key
