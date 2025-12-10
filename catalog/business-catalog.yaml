@@ -1,0 +1,190 @@
+
+- name: Commercial
+  areas:
+    - name: Product and Plan Management
+      functions:
+        - Product strategy and development
+        - Plan design (benefits, cost-sharing, exclusions)
+        - Regulatory filings and compliance
+        - Rate setting and underwriting
+        - Plan documentation and collateral management
+        - Product lifecycle management (launch, updates, retirements)
+    - name: Sales & Enrollment
+      functions:
+        - Group and individual sales (broker, direct, marketplace)
+        - Quoting and proposal generation
+        - Employer group setup and onboarding
+        - Member eligibility determination
+        - Enrollment processing (open/special enrollment, disenrollment)
+        - Dependent management
+        - Enrollment reconciliation and reporting
+    - name: Billing & Premium Collection
+      functions:
+        - Group and individual premium billing
+        - Invoice generation and distribution
+        - Payment processing (ACH, credit card, payroll deduction)
+        - Grace period and delinquency management
+        - Premium reconciliation and adjustments
+        - Refunds and write-offs
+    - name: Provider Network Management
+      functions:
+        - Network design and strategy (HMO, PPO, EPO, POS)
+        - Provider recruitment and contracting
+        - Credentialing and enrollment
+        - Provider data management and directory accuracy
+        - Network maintenance and performance monitoring
+        - Provider outreach and support
+        - Network analysis and reporting
+    - name: Claims Administration
+      functions:
+        - Claims intake and validation
+        - Claims adjudication (benefit determination, edits, audits)
+        - Coordination of benefits (COB)
+        - Payment processing and remittance
+        - Appeals and grievances
+        - Fraud, waste, and abuse detection
+        - Claims reporting and analytics
+    - name: Utilization Management
+      functions:
+        - Prior authorization and pre-certification
+        - Pharmacy utilization management (step therapy, quantity limits)
+        - Benefit and eligibility verification
+        - Clinical criteria and medical policy management
+        - Concurrent review (inpatient, ongoing services)
+        - Discharge planning and care transitions
+        - Retrospective review and payment integrity
+        - Appeals and grievances management
+        - Delegation oversight
+        - Program governance and compliance
+        - Interoperable electronic prior authorization (ePA)
+        - UM metrics and reporting
+    - name: Customer Service & Member Engagement
+      functions:
+        - Call center operations and support
+        - Digital/member portal management
+        - Member communications (ID cards, welcome kits, notifications)
+        - Appeals, grievances, and resolution workflows
+        - Wellness programs and incentives
+        - Member education and outreach
+        - Feedback and satisfaction surveys
+    - name: Quality & Performance
+      functions:
+        - Quality measurement and reporting (HEDIS, CAHPS, NCQA)
+        - Provider performance evaluation
+        - Member satisfaction and experience tracking
+        - Accreditation management (NCQA, URAC)
+        - Quality improvement initiatives
+        - Regulatory and compliance reporting
+        - Performance dashboards and analytics
+
+- name: Medicare
+  areas:
+    - name: Enrollment & Eligibility
+      functions:
+        - Member enrollment
+        - Eligibility verification
+        - Medicare Advantage plan setup
+        - Special enrollment periods
+    - name: Care Management
+      functions:
+        - Utilization management
+        - Case management
+        - Chronic care coordination
+        - Transition of care
+    - name: Compliance & Reporting
+      functions:
+        - CMS reporting
+        - Risk adjustment data validation
+        - Audit management
+        - Star ratings and quality programs
+    - name: Claims & Payment
+      functions:
+        - Claims adjudication
+        - Coordination of benefits
+        - Payment integrity
+        - Fraud, waste, and abuse detection
+
+- name: Medicaid
+  areas:
+    - name: Enrollment & Eligibility
+      functions:
+        - Member enrollment
+        - Eligibility verification
+        - State-specific program setup
+    - name: Care Management
+      functions:
+        - Utilization management
+        - Case management
+        - Behavioral health coordination
+    - name: Compliance & Reporting
+      functions:
+        - State reporting
+        - Regulatory compliance
+        - Audit management
+    - name: Claims & Payment
+      functions:
+        - Claims adjudication
+        - Payment processing
+        - Fraud, waste, and abuse detection
+
+- name: ACA
+  areas:
+    - name: Product and Plan Management
+      functions:
+        - ACA-compliant product strategy and development
+        - Plan design (essential health benefits, cost-sharing, exclusions)
+        - Regulatory filings and compliance (state and federal)
+        - Rate setting and underwriting for ACA plans
+        - Plan documentation and collateral management
+        - Product lifecycle management (launch, updates, retirements)
+    - name: Sales & Enrollment
+      functions:
+        - Marketplace enrollment (HealthCare.gov and state exchanges)
+        - Quoting and proposal generation for ACA plans
+        - Employer group setup and onboarding (small group ACA)
+        - Member eligibility determination (income-based subsidies)
+        - Enrollment processing (open/special enrollment, disenrollment)
+        - Dependent management
+        - Enrollment reconciliation and reporting
+    - name: Billing & Premium Collection
+      functions:
+        - Premium billing for individual and small group ACA plans
+        - Invoice generation and distribution
+        - Payment processing (ACH, credit card, payroll deduction)
+        - Grace period and delinquency management (90-day grace rule)
+        - Premium reconciliation and adjustments
+        - Refunds and write-offs
+    - name: Provider Network Management
+      functions:
+        - Network design and strategy for ACA-compliant plans
+        - Provider recruitment and contracting
+        - Credentialing and enrollment
+        - Provider data management and directory accuracy
+        - Network maintenance and performance monitoring
+        - Provider outreach and support
+        - Network analysis and reporting
+    - name: Claims Administration
+      functions:
+        - Claims intake and validation
+        - Claims adjudication (benefit determination, edits, audits)
+        - Coordination of benefits (COB)
+        - Payment processing and remittance
+        - Appeals and grievances
+        - Fraud, waste, and abuse detection
+        - Claims reporting and analytics
+    - name: Customer Service & Member Engagement
+      functions:
+        - Call center operations and support for ACA members
+        - Digital/member portal management
+        - Member communications (ID cards, welcome kits, notifications)
+        - Appeals, grievances, and resolution workflows
+        - Wellness programs and incentives
+        - Member education and outreach
+        - Feedback and satisfaction surveys
+    - name: Compliance & Reporting
+      functions:
+        - ACA regulatory compliance (state and federal)
+        - Risk adjustment data validation
+        - CMS and state reporting
+        - Audit management
+        - Quality programs and performance metrics

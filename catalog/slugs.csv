@@ -1,0 +1,97 @@
+
+Type,Name,Slug
+LOB,Commercial,commercial
+LOB,Medicare,medicare
+LOB,Medicaid,medicaid
+LOB,ACA,aca
+
+Business Area,Product and Plan Management,product-and-plan-management
+Business Area,Sales & Enrollment,sales-and-enrollment
+Business Area,Billing & Premium Collection,billing-and-premium-collection
+Business Area,Provider Network Management,provider-network-management
+Business Area,Claims Administration,claims-administration
+Business Area,Utilization Management,utilization-management
+Business Area,Customer Service & Member Engagement,customer-service-and-member-engagement
+Business Area,Quality & Performance,quality-and-performance
+Business Area,Enrollment & Eligibility,enrollment-and-eligibility
+Business Area,Care Management,care-management
+Business Area,Compliance & Reporting,compliance-and-reporting
+Business Area,Claims & Payment,claims-and-payment
+
+# Commercial Functions
+Business Function,Product strategy and development,product-strategy-and-development
+Business Function,Plan design (benefits, cost-sharing, exclusions),plan-design
+Business Function,Regulatory filings and compliance,regulatory-filings-and-compliance
+Business Function,Rate setting and underwriting,rate-setting-and-underwriting
+Business Function,Plan documentation and collateral management,plan-documentation-and-collateral-management
+Business Function,Product lifecycle management (launch, updates, retirements),product-lifecycle-management
+Business Function,Group and individual sales (broker, direct, marketplace),group-and-individual-sales
+Business Function,Quoting and proposal generation,quoting-and-proposal-generation
+Business Function,Employer group setup and onboarding,employer-group-setup-and-onboarding
+Business Function,Member eligibility determination,member-eligibility-determination
+Business Function,Enrollment processing (open/special enrollment, disenrollment),enrollment-processing
+Business Function,Dependent management,dependent-management
+Business Function,Enrollment reconciliation and reporting,enrollment-reconciliation-and-reporting
+Business Function,Group and individual premium billing,group-and-individual-premium-billing
+Business Function,Invoice generation and distribution,invoice-generation-and-distribution
+Business Function,Payment processing (ACH, credit card, payroll deduction),payment-processing
+Business Function,Grace period and delinquency management,grace-period-and-delinquency-management
+Business Function,Premium reconciliation and adjustments,premium-reconciliation-and-adjustments
+Business Function,Refunds and write-offs,refunds-and-write-offs
+Business Function,Network design and strategy (HMO, PPO, EPO, POS),network-design-and-strategy
+Business Function,Provider recruitment and contracting,provider-recruitment-and-contracting
+Business Function,Credentialing and enrollment,credentialing-and-enrollment
+Business Function,Provider data management and directory accuracy,provider-data-management-and-directory-accuracy
+Business Function,Network maintenance and performance monitoring,network-maintenance-and-performance-monitoring
+Business Function,Provider outreach and support,provider-outreach-and-support
+Business Function,Network analysis and reporting,network-analysis-and-reporting
+Business Function,Claims intake and validation,claims-intake-and-validation
+Business Function,Claims adjudication (benefit determination, edits, audits),claims-adjudication
+Business Function,Coordination of benefits (COB),coordination-of-benefits
+Business Function,Payment processing and remittance,payment-processing-and-remittance
+Business Function,Appeals and grievances,appeals-and-grievances
+Business Function,Fraud, waste, and abuse detection,fraud-waste-and-abuse-detection
+Business Function,Claims reporting and analytics,claims-reporting-and-analytics
+Business Function,Prior authorization and pre-certification,prior-authorization-and-pre-certification
+Business Function,Pharmacy utilization management (step therapy, quantity limits),pharmacy-utilization-management
+Business Function,Benefit and eligibility verification,benefit-and-eligibility-verification
+Business Function,Clinical criteria and medical policy management,clinical-criteria-and-medical-policy-management
+Business Function,Concurrent review (inpatient, ongoing services),concurrent-review
+Business Function,Discharge planning and care transitions,discharge-planning-and-care-transitions
+Business Function,Retrospective review and payment integrity,retrospective-review-and-payment-integrity
+Business Function,Appeals and grievances management,appeals-and-grievances-management
+Business Function,Delegation oversight,delegation-oversight
+Business Function,Program governance and compliance,program-governance-and-compliance
+Business Function,Interoperable electronic prior authorization (ePA),interoperable-electronic-prior-authorization
+Business Function,UM metrics and reporting,um-metrics-and-reporting
+Business Function,Call center operations and support,call-center-operations-and-support
+Business Function,Digital/member portal management,digital-member-portal-management
+Business Function,Member communications (ID cards, welcome kits, notifications),member-communications
+Business Function,Wellness programs and incentives,wellness-programs-and-incentives
+Business Function,Member education and outreach,member-education-and-outreach
+Business Function,Feedback and satisfaction surveys,feedback-and-satisfaction-surveys
+Business Function,Quality measurement and reporting (HEDIS, CAHPS, NCQA),quality-measurement-and-reporting
+Business Function,Provider performance evaluation,provider-performance-evaluation
+Business Function,Member satisfaction and experience tracking,member-satisfaction-and-experience-tracking
+Business Function,Accreditation management (NCQA, URAC),accreditation-management
+Business Function,Quality improvement initiatives,quality-improvement-initiatives
+Business Function,Regulatory and compliance reporting,regulatory-and-compliance-reporting
+Business Function,Performance dashboards and analytics,performance-dashboards-and-analytics
+
+# Medicare Functions
+Business Function,Medicare Advantage plan setup,medicare-advantage-plan-setup
+Business Function,Special enrollment periods,special-enrollment-periods
+Business Function,CMS reporting,cms-reporting
+Business Function,Risk adjustment data validation,risk-adjustment-data-validation
+Business Function,Audit management,audit-management
+Business Function,Star ratings and quality programs,star-ratings-and-quality-programs
+Business Function,Payment integrity,payment-integrity
+
+# Medicaid Functions
+Business Function,State-specific program setup,state-specific-program-setup
+Business Function,Behavioral health coordination,behavioral-health-coordination
+Business Function,State reporting,state-reporting
+
+# ACA Functions
+Business Function,Marketplace enrollment (HealthCare.gov and state exchanges),marketplace-enrollment
+Business Function,ACA regulatory compliance,aca-regulatory-compliance
