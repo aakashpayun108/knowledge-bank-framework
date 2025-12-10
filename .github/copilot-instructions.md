@@ -1,7 +1,9 @@
-Copilot Repository Instructions - Knowledge Bank Generator
-			Purpose
-				- This file defines the rules and structure for generating and maintaining Knowledge Banks for Healthcare business functions.
-				- The Knowledge Bank is the canonical source of truth that feeds the Knowledge Graph, ensuring all outputs share a uniform format, section order, naming conventions and alignment with the business catalog and templates.
+Copilot Repository Instructions - Knowledge Bank Generator<br>
+<br>
+Purpose<br>
+- This file defines the rules and structure for generating and maintaining Knowledge Banks for Healthcare business functions.<br>
+- The Knowledge Bank is the canonical source of truth that feeds the Knowledge Graph, ensuring all outputs share a uniform format, section order, naming conventions and alignment with the business catalog and templates.
+
 			
 			Behavior Rules 
 				- Generate the Knowledge Bank in Markdown with the canonical sections listed in this file.
