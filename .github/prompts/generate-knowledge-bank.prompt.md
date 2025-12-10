@@ -1,12 +1,12 @@
 # generate-knowledge-bank
 
-## 📌 Overview
+## Overview
 The `generate-knowledge-bank` command produces a complete **Healthcare Knowledge Bank** for a specified Line of Business (LOB), Business Area, and Business Function.  
 It uses hierarchical paths, business catalog metadata, and predefined templates to generate a standardized set of **16 Markdown files**.
 
 ---
 
-## 🚀 Command Usage
+## Command Usage
 
 ```bash
 /generate-knowledge-bank
@@ -19,7 +19,7 @@ It uses hierarchical paths, business catalog metadata, and predefined templates 
 
 ---
 
-## 🧩 Parameters
+## Parameters
 
 | Parameter    | Description                     | Default      | Example                            |
 | ------------ | ------------------------------- | ------------ | ---------------------------------- |
@@ -31,9 +31,9 @@ It uses hierarchical paths, business catalog metadata, and predefined templates 
 
 ---
 
-## ⚙️ Behavior
+## Behavior
 
-### 🔍 Reads From
+### Reads From
 
 * `.github/copilot-instructions.md`
 * `/templates/kb-format.md`
@@ -43,13 +43,13 @@ It uses hierarchical paths, business catalog metadata, and predefined templates 
 
 ---
 
-### 📁 Creates
+### Creates
 
-#### 📂 Folder Structure
+#### Folder Structure
 
 Automatically creates nested folders under `/knowledge-bank/` if missing.
 
-#### 📝 Generated Output Files (16 Markdown Files)
+#### Generated Output Files (16 Markdown Files)
 
 | File               | Description                             |
 | ------------------ | --------------------------------------- |
@@ -82,7 +82,7 @@ If client-specific sources are unavailable, the generator inserts:
 
 ---
 
-## ✅ Quality Checklist
+## Quality Checklist
 
 * [ ] All **16 files** exist in the output folder
 * [ ] Section order follows canonical templates
