@@ -1,54 +1,94 @@
-generate-knowledge-bank
+# generate-knowledge-bank
 
-Description
-	
-	Generates a complete Healthcare Knowledge Bank for the specified Line of Business (LOB), Business Area, and Business Function using hierarchical paths and templates. The output includes 16 Markdown files grounded in the current VS Code workspace context.
+## Overview
+The `generate-knowledge-bank` command produces a complete **Healthcare Knowledge Bank** for a specified Line of Business (LOB), Business Area, and Business Function.  
+It uses hierarchical paths, business catalog metadata, and predefined templates to generate a standardized set of **16 Markdown files**.
 
-	/generate-knowledge-bank 
-	domain=Healthcare 
-	lob= 
-	area= 
-	function= 
-	outdir=/knowledge-bank////
-	
-Parameters
-	domain: Default = Healthcare
-	lob: Line of Business (e.g., Commercial)
-	area: Business Area (e.g., Provider Network Management)
-	function: Business Function (e.g., Provider Data Management)
-	outdir: Full hierarchical path for output files
-	
-Behavior
-	- Reads
-		- `.github/copilot-instructions.md`
-		- `/templates/kb-format.md`
-		- `/templates/output-files/*.template.md`
-		- `/catalog/business-catalog.yaml`
-		- `/catalog/slugs.csv`
-	- Creates:
-		- Nested folders under `/knowledge-bank/` if missing
-		- 16 Markdown files in the target folder:
-			- README.md
-			- stakeholders.md
-			- processes.md
-			- data-sources.md
-			- standards.md
-			- entities.md
-			- relationships.md
-			- apis.md
-			- compliance.md
-			- dq-governance.md
-			- validation.md
-			- kpis.md
-			- prompts.md
-			- templates.md
-			- risks.md
-			- faq.md
-		- Inserts placeholders where client-specific sources are unavailable:
-		  `[SOURCE: HL7/FHIR], [SOURCE: HIPAA], [SOURCE: Client Policy]`
-		  
-Quality Checklist
-	- All 16 files exist in the target folder
-	- Section order matches canonical templates
-	- Path and naming follow hierarchical policy and slugsGrounding uses workspace materials; placeholders only when needed
-	- No external copyrighted text
+---
+
+## Command Usage
+
+```bash
+/generate-knowledge-bank
+  domain=Healthcare
+  lob=
+  area=
+  function=
+  outdir=/knowledge-bank////
+````
+
+---
+
+## Parameters
+
+| Parameter    | Description                     | Default      | Example                            |
+| ------------ | ------------------------------- | ------------ | ---------------------------------- |
+| **domain**   | Target domain for generation    | `Healthcare` | Healthcare                         |
+| **lob**      | Line of Business                | —            | Commercial                         |
+| **area**     | Business Area                   | —            | Provider Network Management        |
+| **function** | Business Function               | —            | Provider Data Management           |
+| **outdir**   | Full hierarchical output folder | —            | /knowledge-bank/commercial/pnm/pdm |
+
+---
+
+## Behavior
+
+### Reads From
+
+* `.github/copilot-instructions.md`
+* `/templates/kb-format.md`
+* `/templates/output-files/*.template.md`
+* `/catalog/business-catalog.yaml`
+* `/catalog/slugs.csv`
+
+---
+
+### Creates
+
+#### Folder Structure
+
+Automatically creates nested folders under `/knowledge-bank/` if missing.
+
+#### Generated Output Files (16 Markdown Files)
+
+| File               | Description                             |
+| ------------------ | --------------------------------------- |
+| `README.md`        | Overview of the Knowledge Bank          |
+| `stakeholders.md`  | Stakeholder groups and roles            |
+| `processes.md`     | End-to-end business processes           |
+| `data-sources.md`  | Internal & external system sources      |
+| `standards.md`     | Industry & organizational standards     |
+| `entities.md`      | Key data entities                       |
+| `relationships.md` | Entity-level relationships              |
+| `apis.md`          | Relevant APIs & services                |
+| `compliance.md`    | Regulatory compliance mapping           |
+| `dq-governance.md` | Data quality & governance rules         |
+| `validation.md`    | Validation rules & criteria             |
+| `kpis.md`          | KPIs and metrics                        |
+| `prompts.md`       | Foundational prompts for downstream use |
+| `templates.md`     | Reusable templates                      |
+| `risks.md`         | Operational and data risks              |
+| `faq.md`           | Frequently Asked Questions              |
+
+#### 🧩 Placeholder Insertions
+
+If client-specific sources are unavailable, the generator inserts:
+
+```
+[SOURCE: HL7/FHIR]
+[SOURCE: HIPAA]
+[SOURCE: Client Policy]
+```
+
+---
+
+## Quality Checklist
+
+* [ ] All **16 files** exist in the output folder
+* [ ] Section order follows canonical templates
+* [ ] Naming and folder paths follow hierarchical policy + slugs
+* [ ] Grounding uses workspace materials where available
+* [ ] Placeholders appear **only** when actual sources are unavailable
+* [ ] No external copyrighted text included
+
+---
