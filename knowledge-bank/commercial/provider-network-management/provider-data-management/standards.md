@@ -18,32 +18,30 @@ For each standard, include:
 ---
 
 ### Example Format
-**Standard: HL7/FHIR**
-- Description: Defines data exchange formats for healthcare interoperability.
+**Standard: HL7 (existing client usage) / FHIR (recommended mapping)**
+- Description: HL7 message handlers are used by the platform to ingest provider data (see `ORUR01Handler`). FHIR Provider resource is recommended for REST-based integrations.
 - Applicable Scope: Provider data exchange and API integrations.
 - Key Requirements:
-  - Use FHIR resources for provider and credential data.
-  - Implement secure RESTful APIs.
+  - For HL7 ingestion, map segments to `Provider` entity reliably (see `ORUR01Handler`).
+  - For RESTful exchange, map to FHIR `Practitioner`/`PractitionerRole` or `Organization` as needed.
 - References:
+  - `api/src/main/java/org/openmrs/hl7/handler/ORUR01Handler.java`
   - [SOURCE: HL7 Official Documentation]
 
-**Standard: HIPAA Privacy Rule**
-- Description: Protects patient health information (PHI) from unauthorized disclosure.
-- Applicable Scope: All processes involving PHI.
+**Standard: HIPAA Privacy Rule & Auditability**
+- Description: Ensure PHI and provider-related data are protected; Provider model uses `@Audited` for change history.
 - Key Requirements:
-  - Encrypt PHI during transmission and storage.
-  - Implement access controls and audit logs.
+  - Ensure audit logs are enabled and retained per policy.
+  - Encrypt sensitive fields in transit and at rest.
 - References:
+  - `api/src/main/java/org/openmrs/Provider.java` (annotated `@Audited`)
   - [SOURCE: HIPAA Guidelines]
 
-**Standard: NCQA Credentialing Standards**
-- Description: Establishes requirements for provider credentialing and re-credentialing.
-- Applicable Scope: Provider onboarding and credential verification.
-- Key Requirements:
-  - Verify provider licenses and certifications.
-  - Conduct background checks every 36 months.
+**Standard: Change Management & Schema Evolution**
+- Description: Use Liquibase for schema and data migrations (global properties like `provider.unknownProviderUuid`).
 - References:
-  - [SOURCE: NCQA Guidelines]
+  - `api/src/main/resources/org/openmrs/liquibase/updates/liquibase-update-to-latest-2.0.x.xml`
+  - `api/src/main/resources/org/openmrs/liquibase/snapshots/core-data/liquibase-core-data-2.8.x.xml`
 
 ---
 

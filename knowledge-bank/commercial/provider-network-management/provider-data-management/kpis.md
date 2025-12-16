@@ -21,22 +21,29 @@ For each KPI, include:
 
 ### Example Format
 **KPI: Provider Data Accuracy Rate**
-- Description: Percentage of provider records that are accurate and up-to-date.
-- Formula: (Number of accurate records ÷ Total records) × 100
+- Description: Percentage of provider records that meet accuracy rules (identifier uniqueness, required fields populated).
+- Formula: (Number of provider records passing validation ÷ Total provider records) × 100
 - Target: ≥ 98%
-- Frequency of Measurement: Monthly
-- Owner: Data Governance Team
+- Frequency: Monthly
+- Measurement: Use service/DAO queries (e.g., `getCountOfProviders(query)` and validation test suites) and DQ pipelines.
 - References:
-  - [SOURCE: NCQA Standards]
+  - `api/src/main/java/org/openmrs/api/ProviderService.java`
+
+**KPI: Duplicate Identifier Rate**
+- Description: Percentage of providers with duplicate or conflicting `identifier` values.
+- Formula: (Number of duplicate identifiers ÷ Total records) × 100
+- Target: ≤ 0.1%
+- Frequency: Monthly
+- Measurement: DAO queries and nightly DQ job that uses `HibernateProviderDAO` behavior.
 
 **KPI: Credentialing Turnaround Time**
-- Description: Average time taken to complete provider credentialing.
-- Formula: Sum of credentialing durations ÷ Number of providers
+- Description: Average time to complete credential verification and onboarding.
 - Target: ≤ 30 days
-- Frequency of Measurement: Weekly
-- Owner: Credentialing Team
+- Frequency: Weekly
+- Measurement: Timestamped events during onboarding workflow and audit logs (`@Audited` entries).
 - References:
-  - [SOURCE: Client Policy]
+  - `api/src/main/java/org/openmrs/Provider.java`
+  - `api/src/test/java/org/openmrs/api/ProviderServiceTest.java`
 
 **KPI: Directory Update SLA Compliance**
 - Description: Percentage of directory updates completed within SLA.

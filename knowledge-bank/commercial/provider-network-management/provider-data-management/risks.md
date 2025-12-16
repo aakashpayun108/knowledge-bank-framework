@@ -20,17 +20,15 @@ For each risk, include:
 ---
 
 ### Example Format
-**Risk Name: Incorrect Provider Data**
-- Description: Inaccurate provider information may lead to claim denials and member dissatisfaction.
+**Risk Name: Missing Person or Name on Provider**
+- Description: Providers without a linked `Person` or name can cause display and matching issues (`ProviderValidator` enforces one of them).
 - Impact: High
 - Likelihood: Medium
 - Mitigation Strategy:
-  - Implement automated data validation checks.
-  - Schedule quarterly audits.
-- Owner: Data Governance Team
+  - Enforce validator rules at ingest; reject records missing `person` or `name`.
+  - Provide remediation workflows for manual reconciliation.
 - References:
-  - [SOURCE: NCQA Standards]
-  - [SOURCE: Client Policy]
+  - `api/src/main/java/org/openmrs/validator/ProviderValidator.java`
 
 **Risk Name: Credentialing Delays**
 - Description: Delays in credentialing can prevent providers from joining the network on time.

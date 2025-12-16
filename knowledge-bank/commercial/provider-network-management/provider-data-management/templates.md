@@ -19,19 +19,19 @@ For each template, include:
 ---
 
 ### Example Format
-**Template Name: Provider Onboarding Form**
+**Template Name: Provider Onboarding Form (example fields)**
 - Description: Captures provider details for onboarding and credentialing.
-- Use Case: Used during provider recruitment and network setup.
-- Format: PDF / Web Form
+- Use Case: Used during provider recruitment and network setup and for automated ingest.
+- Format: JSON / Web Form / Markdown
 - Sections Included:
-  - Provider Name
-  - NPI
-  - Specialty
-  - Location
-  - Credential Details
+  - Provider Name / Person link
+  - Identifier(s)
+  - Role / Specialty
+  - ProviderRole
+  - Credential Details (type, issue, expiry)
+  - Attributes (key/value)
 - References:
-  - [SOURCE: NCQA Guidelines]
-  - [SOURCE: Client Policy]
+  - `api/src/main/java/org/openmrs/Provider.java`
 
 **Template Name: Credentialing Checklist**
 - Description: Checklist for verifying provider credentials.

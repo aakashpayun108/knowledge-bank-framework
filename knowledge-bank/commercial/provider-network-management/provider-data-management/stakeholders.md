@@ -21,32 +21,48 @@ For each stakeholder, include:
 **Role: Provider Relations Manager**
 - Description: Oversees provider onboarding and relationship management.
 - Responsibilities:
-  - Manage provider recruitment and contracting.
-  - Ensure compliance with credentialing standards.
+  - Manage provider recruitment, contracting, and primary data accuracy.
+  - Coordinate with Credentialing Specialists and Data Stewards.
 - Associated Processes:
-  - Provider onboarding
-  - Contract management
+  - Provider onboarding (calls `ProviderService.saveProvider`)
 - References:
-  - [SOURCE: Client Policy]
+  - `api/src/main/java/org/openmrs/api/ProviderService.java`
 
 **Role: Credentialing Specialist**
 - Description: Handles provider credential verification and compliance.
 - Responsibilities:
-  - Validate licenses and certifications.
-  - Maintain credentialing records.
+  - Validate licenses and certifications (use CAQH/NPPES where applicable).
+  - Maintain credentialing records as `ProviderAttribute` entries.
 - Associated Processes:
-  - Credentialing workflow
+  - Credentialing workflow (validation and status updates)
 - References:
+  - `api/src/main/java/org/openmrs/ProviderAttribute.java`
   - [SOURCE: NCQA Guidelines]
 
-**Role: Compliance Officer**
-- Description: Ensures adherence to regulatory and client-specific compliance requirements.
+**Role: Data Steward (Provider Data Owner)**
+- Description: Ensures data quality and governance for Provider entities.
 - Responsibilities:
-  - Monitor HIPAA compliance.
-  - Conduct audits and risk assessments.
+  - Define validation rules and DQ thresholds.
+  - Approve schema changes (Hibernate mapping and Liquibase migrations).
 - Associated Processes:
-  - Compliance reporting
+  - Data quality monitoring, retire/merge policies
 - References:
+  - `api/src/main/resources/org/openmrs/api/db/hibernate/Provider.hbm.xml`
+
+**Role: Integration Engineer**
+- Description: Implements integrations and handles HL7 ingestion and external syncs.
+- Responsibilities:
+  - Map external provider identifiers to internal `Provider` records.
+  - Implement HL7 handlers and mapping logic (see `ORUR01Handler`).
+- References:
+  - `api/src/main/java/org/openmrs/hl7/handler/ORUR01Handler.java`
+
+**Role: Compliance Officer**
+- Description: Ensures adherence to regulatory and contractual compliance.
+- Responsibilities:
+  - Audit audit logs (`@Audited` annotations) and ensure HIPAA controls.
+- References:
+  - `api/src/main/java/org/openmrs/Provider.java` (annotated `@Audited`)
   - [SOURCE: HIPAA Privacy Rule]
 
 ---

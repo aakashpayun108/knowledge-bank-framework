@@ -21,17 +21,32 @@ For each dimension, include:
 **Dimension: Accuracy**
 - Definition: Degree to which provider data reflects real-world values.
 - Measurement Criteria:
-  - Address matches official postal records.
-  - NPI is valid and active.
+  - Identifier uniqueness (checked via `isProviderIdentifierUnique`/DAO queries).
+  - Person linkage correctness (`Provider.getName()` should reflect `Person` full name when linked).
 - Threshold: ≥ 98%
 - Monitoring Frequency: Monthly
+- References:
+  - `api/src/main/java/org/openmrs/api/ProviderService.java`
 
 **Dimension: Completeness**
-- Definition: All required fields are populated.
+- Definition: Required fields are populated for active providers.
 - Measurement Criteria:
-  - Credential details present for all active providers.
+  - `person` or `name` exists (enforced by `ProviderValidator`).
+  - Credential attributes exist for active providers.
 - Threshold: ≥ 95%
 - Monitoring Frequency: Quarterly
+- References:
+  - `api/src/main/java/org/openmrs/validator/ProviderValidator.java`
+
+**Governance Policies**
+- Policy: Identifier Uniqueness
+  - Enforcement: DAO-level checks in `HibernateProviderDAO.isProviderIdentifierUnique`.
+  - Remediation: Merge records or update identifiers.
+- Policy: Retire/Unretire Process
+  - Enforcement: `retireReason` required; audit entries created via `@Audited`.
+
+**Testing & QA**
+- Use tests in `api/src/test/java/org/openmrs/validator/ProviderValidatorTest.java` and `ProviderServiceTest.java` as templates for DQ tests and continuous checks.
 
 ---
 

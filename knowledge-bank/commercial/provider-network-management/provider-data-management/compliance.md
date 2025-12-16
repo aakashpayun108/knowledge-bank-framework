@@ -19,25 +19,31 @@ For each compliance requirement, include:
 ---
 
 ### Example Format
-**Regulation: HIPAA Privacy Rule**
-- Description: Protects patient health information (PHI) from unauthorized disclosure.
-- Applicable Scope: All provider data handling processes.
+**Regulation: HIPAA Privacy Rule & Auditability Requirements**
+- Description: Protects PHI and requires auditable trails. The platform uses `@Audited` in the `Provider` model to help meet auditability requirements.
+- Applicable Scope: All provider data handling that touches PHI or sensitive identifiers.
 - Key Requirements:
-  - Ensure PHI confidentiality and integrity.
-  - Implement access controls and encryption.
-- Audit Frequency: Annual compliance audit.
+  - Maintain audit logs for create/update/retire operations (`@Audited` on `Provider`).
+  - Enforce access controls (authZ via `@Authorized` on service methods).
+- Audit Frequency: As defined by client policy; monitor audit trails and retention.
 - References:
-  - [SOURCE: HIPAA Official Guidelines]
+  - `api/src/main/java/org/openmrs/Provider.java`
+  - `api/src/main/java/org/openmrs/api/ProviderService.java`
 
 **Regulation: NCQA Credentialing Standards**
 - Description: Standards for provider credentialing and re-credentialing.
-- Applicable Scope: Provider onboarding and data management.
+- Applicable Scope: Provider onboarding and credential verification.
 - Key Requirements:
-  - Verify provider licenses and certifications.
-  - Conduct background checks.
-- Audit Frequency: Every 36 months.
+  - Keep credential evidence and perform periodic re-credentialing.
 - References:
   - [SOURCE: NCQA Guidelines]
+
+**Platform Controls**
+- Use `ProviderValidator` to enforce business rules (e.g., `Provider.error.personOrName.required`, `Provider.error.retireReason.required`).
+- Use global properties for behavior (e.g., `provider.unknownProviderUuid` in `OpenmrsConstants`).
+- References:
+  - `api/src/main/java/org/openmrs/validator/ProviderValidator.java`
+  - `api/src/main/java/org/openmrs/util/OpenmrsConstants.java`
 
 ---
 

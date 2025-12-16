@@ -21,34 +21,37 @@ For each relationship, include:
 
 ### Example Format
 **Entity A: Provider**
-**Entity B: Specialty**
-- Relationship Type: One-to-Many
-- Description: A provider can have multiple specialties.
-- Cardinality: 1:N
-- Constraints:
-  - Each specialty must be valid and active.
+**Entity B: Person**
+- Relationship Type: Many-to-One
+- Description: Provider is linked to a `Person` record for demographic and name fields.
+- Cardinality: N:1
 - References:
-  - [SOURCE: HL7/FHIR Provider Resource]
+  - `api/src/main/java/org/openmrs/Provider.java`
 
 **Entity A: Provider**
-**Entity B: Location**
+**Entity B: ProviderAttribute**
 - Relationship Type: One-to-Many
-- Description: A provider can practice at multiple locations.
+- Description: Providers may have multiple custom attributes stored in `ProviderAttribute`.
 - Cardinality: 1:N
-- Constraints:
-  - Location must be licensed and approved.
 - References:
-  - [SOURCE: Client Policy]
+  - `api/src/main/java/org/openmrs/ProviderAttribute.java`
+  - `api/src/main/resources/org/openmrs/api/db/hibernate/Provider.hbm.xml` (attributes set mapping)
 
 **Entity A: Provider**
-**Entity B: Credential**
-- Relationship Type: One-to-Many
-- Description: A provider can hold multiple credentials.
-- Cardinality: 1:N
-- Constraints:
-  - Credential must be verified and not expired.
+**Entity B: Encounter**
+- Relationship Type: Many-to-Many via `EncounterProvider`
+- Description: Providers participate in encounters; mapping stored in `EncounterProvider`.
+- Cardinality: N:N
 - References:
-  - [SOURCE: NCQA Guidelines]
+  - `api/src/main/java/org/openmrs/EncounterProvider.java`
+  - `api/src/main/resources/org/openmrs/api/db/hibernate/EncounterProvider.hbm.xml`
+
+**Entity A: Provider**
+**Entity B: ProviderRole**
+- Relationship Type: Many-to-One
+- Description: Provider may have a `ProviderRole` (domain-level role introduced in 2.8.x).
+- References:
+  - `api/src/main/java/org/openmrs/ProviderRole.java`
 
 ---
 
