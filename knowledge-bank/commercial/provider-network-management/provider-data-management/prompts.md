@@ -24,12 +24,39 @@ For each prompt, include:
 - Use Case: Automating process documentation for Provider Network Management.
 - Example Prompt:
 
-Generate a step-by-step provider onboarding workflow for Commercial LOB under Provider Network Management. Include credentialing, data validation, and compliance checkpoints.
+Generate a step-by-step provider onboarding workflow for Commercial LOB under Provider Network Management. Include credentialing, data validation, and compliance checkpoints. Use `openmrs-core` references where appropriate: validation rule `Provider.error.personOrName.required` (from `ProviderValidator.java`), unique identifier constraint (`isProviderIdentifierUnique` in `ProviderService`), and required retire reason rule.
 - Expected Output:
-  - A structured workflow with steps, owners, and compliance references.
+  - A structured workflow with steps, owners, and compliance references (calls out specific validation and sources).
 - References:
   - [SOURCE: NCQA Guidelines]
-  - [SOURCE: Client Policy]
+  - `api/src/main/java/org/openmrs/validator/ProviderValidator.java`
+  - `api/src/main/java/org/openmrs/api/ProviderService.java`
+
+---
+
+**Prompt Title: Create Provider API Integration Spec (client-grounded)**
+- Description: Produce an API integration spec for synchronizing provider records between an external directory and the platform.
+- Use Case: Implementation teams integrating NPI/third-party directories with the internal provider store.
+- Example Prompt:
+
+Create an API integration spec to synchronize external provider data into the platform's Provider entity. Include conflict handling for `identifier` (use `isProviderIdentifierUnique` behavior), mapping rules to `person` vs `identifier`, and HL7 fallback (parse provider using `ORUR01Handler`). Provide request/response examples, error codes, and a test plan referencing `ProviderService` and `ORUR01Handler`.
+- Expected Output:
+  - API spec with endpoints, payload examples, error handling, and test cases mapping to `OpenMRS` services.
+- References:
+  - `api/src/main/java/org/openmrs/api/ProviderService.java`
+  - `api/src/main/java/org/openmrs/hl7/handler/ORUR01Handler.java`
+
+---
+
+**Prompt Title: Generate Test Cases for Provider Validator**
+- Description: Create unit and integration tests to validate provider create/update rules.
+- Example Prompt:
+
+Generate unit test cases that assert `ProviderValidator` rules: when `person` is null and `name` is blank, it should raise `Provider.error.personOrName.required`; when `retired` is true and `retireReason` is blank, it should raise `Provider.error.retireReason.required`. Include input payloads and expected assertions referencing `api/src/test/java/org/openmrs/validator/ProviderValidatorTest.java`.
+- Expected Output:
+  - A set of JUnit-style test cases, local data fixtures, and assertions matching existing tests.
+- References:
+  - `api/src/test/java/org/openmrs/validator/ProviderValidatorTest.java`
 
 **Prompt Title: Create Credentialing Checklist**
 - Description: Generates a checklist for provider credentialing.

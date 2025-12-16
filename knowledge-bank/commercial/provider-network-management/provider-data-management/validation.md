@@ -58,6 +58,37 @@ For each rule, include:
 
 ---
 
+### Client-grounded Validation Rules (from `openmrs-core`)
+**Rule Name: Person or Name Required**
+- Description: A Provider must be linked to a `Person` or have a non-blank `name`.
+- Validation Criteria:
+  - If `person` is null and `name` is blank => validation error `Provider.error.personOrName.required`.
+- Data Elements Involved: `person`, `name`
+- Error Handling: Reject save; surface validation error for UI and APIs.
+- References:
+  - `api/src/main/java/org/openmrs/validator/ProviderValidator.java`
+
+**Rule Name: Retire Reason Required**
+- Description: If a provider is retired (`retired=true`) then `retireReason` must be provided.
+- Validation Criteria:
+  - `retired == true && retireReason == blank` => validation error `Provider.error.retireReason.required`.
+- Data Elements Involved: `retired`, `retireReason`
+- Error Handling: Reject retire operation; return descriptive message.
+- References:
+  - `api/src/main/java/org/openmrs/validator/ProviderValidator.java`
+
+**Rule Name: Identifier Uniqueness**
+- Description: Provider `identifier` values should be unique (excluding retired providers as per the DAO checks).
+- Validation Criteria:
+  - `isProviderIdentifierUnique(provider)` must return true to allow save.
+- Data Elements Involved: `identifier`, `providerId`
+- Error Handling: Reject save with uniqueness violation; provide instructions to merge or change identifier.
+- References:
+  - `api/src/main/java/org/openmrs/api/ProviderService.java`
+  - `api/src/main/java/org/openmrs/api/db/hibernate/HibernateProviderDAO.java`
+
+---
+
 ## Notes
 - Include rules for **data quality**, **regulatory compliance**, and **business logic**.
 - Use placeholders where client-specific details are missing:
