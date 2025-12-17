@@ -17,7 +17,6 @@ For each compliance requirement, include:
 
 ---
 
-### Example Format
 **Regulation: HIPAA Privacy Rule**
 - Description: Protects patient health information (PHI) from unauthorized disclosure.
 - Applicable Scope: All provider data handling processes.

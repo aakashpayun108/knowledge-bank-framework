@@ -17,7 +17,6 @@ For each rule, include:
 
 ---
 
-### Example Format
 **Rule Name: Validate NPI**
 - Description: Ensure the National Provider Identifier (NPI) is valid and active.
 - Validation Criteria:

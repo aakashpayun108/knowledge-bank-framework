@@ -18,7 +18,6 @@ For each relationship, include:
 
 ---
 
-### Example Format
 **Entity A: Provider**
 **Entity B: Specialty**
 - Relationship Type: One-to-Many

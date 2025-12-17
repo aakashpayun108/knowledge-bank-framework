@@ -18,7 +18,6 @@ For each KPI, include:
 
 ---
 
-### Example Format
 **KPI: Provider Data Accuracy Rate**
 - Description: Percentage of provider records that are accurate and up-to-date.
 - Formula: (Number of accurate records ÷ Total records) × 100

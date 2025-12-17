@@ -14,7 +14,6 @@ For each entity, include:
 
 ---
 
-### Example Format
 **Entity: Provider**
 - Description: A healthcare professional or organization delivering services.
 - Attributes:

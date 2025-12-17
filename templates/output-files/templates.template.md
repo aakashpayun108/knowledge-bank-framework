@@ -17,7 +17,6 @@ For each template, include:
 
 ---
 
-### Example Format
 **Template Name: Provider Onboarding Form**
 - Description: Captures provider details for onboarding and credentialing.
 - Use Case: Used during provider recruitment and network setup.

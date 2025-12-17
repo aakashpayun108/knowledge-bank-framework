@@ -16,7 +16,6 @@ For each dimension, include:
 
 ---
 
-### Example Format
 **Dimension: Accuracy**
 - Definition: Degree to which provider data reflects real-world values.
 - Measurement Criteria:

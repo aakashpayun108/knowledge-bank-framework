@@ -16,7 +16,6 @@ For each standard, include:
 
 ---
 
-### Example Format
 **Standard: HL7/FHIR**
 - Description: Defines data exchange formats for healthcare interoperability.
 - Applicable Scope: Provider data exchange and API integrations.

@@ -17,7 +17,6 @@ For each prompt, include:
 
 ---
 
-### Example Format
 **Prompt Title: Generate Provider Onboarding Workflow**
 - Description: Creates a detailed workflow for onboarding a new provider.
 - Use Case: Automating process documentation for Provider Network Management.

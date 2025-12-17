@@ -16,7 +16,6 @@ For each stakeholder, include:
 
 ---
 
-### Example Format
 **Role: Provider Relations Manager**
 - Description: Oversees provider onboarding and relationship management.
 - Responsibilities:

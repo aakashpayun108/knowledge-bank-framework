@@ -6,7 +6,6 @@ Document all major workflows and operational processes for [Business Function]. 
 
 ---
 
-## Process Structure
 For each process, include:
 - **Process Name**
 - **Description**

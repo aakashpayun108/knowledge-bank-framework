@@ -19,7 +19,6 @@ For each API, include:
 
 ---
 
-### Example Format
 **API Name: Provider Directory API**
 - Description: Retrieves provider details for directory accuracy.
 - Endpoint(s): `/api/providers`

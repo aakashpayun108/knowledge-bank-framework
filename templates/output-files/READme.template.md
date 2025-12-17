@@ -15,7 +15,6 @@ Include:
 
 ---
 
-### Example Format
 # Provider Data Management Knowledge Bank
 
 ## Overview

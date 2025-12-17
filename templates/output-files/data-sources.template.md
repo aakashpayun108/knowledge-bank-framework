@@ -19,7 +19,6 @@ For each data source, include:
 
 ---
 
-### Example Format
 **Source Name: NPPES (National Plan & Provider Enumeration System)**
 - Type: External
 - Description: Provides provider identifiers and basic demographic information.

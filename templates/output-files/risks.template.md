@@ -18,7 +18,6 @@ For each risk, include:
 
 ---
 
-### Example Format
 **Risk Name: Incorrect Provider Data**
 - Description: Inaccurate provider information may lead to claim denials and member dissatisfaction.
 - Impact: High
