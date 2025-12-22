@@ -1,124 +1,244 @@
 # Stakeholders
 
-## Overview
-Provider Data Management involves multiple organizational roles working collaboratively to ensure data accuracy, regulatory compliance, and operational efficiency.
+## Purpose
+This section identifies all key stakeholders involved in Provider Data Management within Commercial Provider Network Management. It clarifies roles, responsibilities, and accountability for all processes related to provider data lifecycle management, credentialing, and directory accuracy.
 
 ---
 
-## Key Stakeholder Groups
+## Stakeholder Roles and Responsibilities
 
-### Provider Relations Manager
+### Role: Provider Relations Manager
+**Description:** Oversees overall provider relationship management and network participation strategy.
+
 **Responsibilities:**
-- Manage provider recruitment and network contracting
-- Coordinate provider onboarding workflows
-- Ensure timely processing of new provider applications
-- Monitor provider retention and satisfaction
-- Escalate critical provider issues
+- Lead provider recruitment and relationship management initiatives
+- Coordinate with providers on onboarding processes and requirements
+- Manage provider communication regarding data updates and compliance
+- Monitor provider satisfaction and address escalations
+- Ensure alignment between operational teams and provider expectations
 
-**Accountability:** On-time provider onboarding completion; network growth targets
+**Associated Processes:**
+- Provider onboarding and enrollment
+- Provider offboarding and network exit
+- Provider communications and outreach
+- Contract management (data-related provisions)
+
+**Reporting:** Director of Network Operations
+**References:**
+- [SOURCE: CAQH CORE Standards]
+- [SOURCE: Client Policy]
 
 ---
 
-### Credentialing Specialist
-**Responsibilities:**
-- Validate provider licenses, certifications, and qualifications
-- Verify credentials through primary sources (state boards, specialty organizations)
-- Maintain comprehensive credentialing records
-- Conduct initial and ongoing re-credentialing cycles
-- Document credentialing decision rationale
-- Manage credential expiration and renewal notices
+### Role: Credentialing Specialist
+**Description:** Manages provider credentialing verification and re-credentialing compliance.
 
-**Accountability:** Credentialing accuracy ≥99%; compliance with re-credentialing timelines
+**Responsibilities:**
+- Verify provider licenses, certifications, and credentials through official sources
+- Conduct background screening and primary source verification (PSV)
+- Maintain credentialing documentation and records
+- Track credential expiration dates and schedule timely re-credentialing
+- Ensure compliance with NCQA credentialing standards and timelines
+- Communicate credential status to providers and internal teams
+
+**Associated Processes:**
+- Initial credentialing verification
+- Re-credentialing (36-month intervals per NCQA)
+- Credential status tracking and updates
+- Expedited credentialing for new providers
+- Adverse action investigation and documentation
+
+**Reporting:** Manager of Credentialing Operations
+**References:**
+- [SOURCE: NCQA Standards]
+- [SOURCE: CAQH CORE Standards]
+- [SOURCE: State Medical Board Requirements]
 
 ---
 
-### Data Governance Officer
-**Responsibilities:**
-- Establish and maintain data quality standards
-- Define provider data elements and data models
-- Implement governance policies and enforcement
-- Conduct regular data audits and quality assessments
-- Manage data lineage and provenance documentation
-- Oversee master data management processes
+### Role: Data Governance Officer
+**Description:** Ensures provider data quality, accuracy, and compliance with governance policies.
 
-**Accountability:** Data quality metrics; governance compliance
+**Responsibilities:**
+- Define and enforce data quality standards and governance rules
+- Establish data stewardship roles and responsibilities
+- Monitor data accuracy metrics and quality indicators
+- Conduct periodic data audits and validation reviews
+- Investigate and remediate data quality issues
+- Develop and maintain data governance policies
+- Oversee master data management for provider information
+
+**Associated Processes:**
+- Data quality monitoring and reporting
+- Data governance policy development
+- Master data management oversight
+- Data audit and validation reviews
+- Escalation management for data quality issues
+
+**Reporting:** Chief Data Officer / VP of Operations
+**References:**
+- [SOURCE: HIPAA Privacy Rule]
+- [SOURCE: Client Policy]
+- [SOURCE: NCQA Standards]
 
 ---
 
-### Compliance Officer
-**Responsibilities:**
-- Monitor HIPAA Privacy Rule and Security Rule compliance
-- Conduct regulatory risk assessments for provider data
-- Ensure adherence to state medical board credentialing requirements
-- Maintain audit trails and compliance documentation
-- Develop and enforce data retention policies
-- Provide compliance guidance to operations teams
+### Role: Provider Data Administrator
+**Description:** Manages daily provider data operations, maintenance, and system administration.
 
-**Accountability:** Zero compliance violations; audit readiness
+**Responsibilities:**
+- Process provider data updates and changes
+- Maintain provider database records and directory information
+- Perform routine data validation and cleansing
+- Manage provider status transitions (Active, Inactive, Suspended)
+- Support API integrations and data exchange processes
+- Generate provider data reports and extracts
+- Troubleshoot data-related issues and coordinate remediation
+
+**Associated Processes:**
+- Data entry and updates
+- Routine data validation
+- Directory maintenance
+- System administration (provider database)
+- Reporting and analytics
+
+**Reporting:** Manager of Provider Operations
+**References:**
+- [SOURCE: Client Policy]
+- [SOURCE: Data Quality Standards]
 
 ---
 
-### IT Systems Administrator
+### Role: Network Medical Director
+**Description:** Provides clinical oversight for provider network composition and quality assurance.
+
 **Responsibilities:**
-- Maintain provider data systems and databases
+- Review and approve provider specialty credentials and qualifications
+- Assess provider clinical competency and background screening results
+- Make clinical determinations regarding credential acceptance
+- Participate in adverse action decisions and credentialing appeals
+- Monitor network adequacy and specialty distribution
+- Ensure compliance with clinical standards
+
+**Associated Processes:**
+- Credential review and approval
+- Clinical competency assessment
+- Adverse action determination
+- Network adequacy analysis
+- Quality assurance oversight
+
+**Reporting:** Chief Medical Officer
+**References:**
+- [SOURCE: NCQA Standards]
+- [SOURCE: State Medical Board Requirements]
+- [SOURCE: Client Policy]
+
+---
+
+### Role: Compliance Officer
+**Description:** Ensures all provider data processes adhere to regulatory and compliance requirements.
+
+**Responsibilities:**
+- Monitor compliance with HIPAA, NCQA, and regulatory requirements
+- Conduct compliance audits and risk assessments
+- Develop and maintain compliance policies and procedures
+- Manage regulatory reporting and documentation
+- Coordinate with external audit teams and regulators
+- Investigate compliance violations and implement corrective actions
+- Provide compliance training to team members
+
+**Associated Processes:**
+- HIPAA compliance monitoring
+- NCQA compliance verification
+- Regulatory reporting
+- Audit management
+- Compliance training and awareness
+
+**Reporting:** Chief Compliance Officer
+**References:**
+- [SOURCE: HIPAA Privacy Rule]
+- [SOURCE: HIPAA Security Rule]
+- [SOURCE: NCQA Standards]
+- [SOURCE: Regulatory Requirements]
+
+---
+
+### Role: IT Systems Administrator
+**Description:** Manages technical infrastructure and systems supporting provider data operations.
+
+**Responsibilities:**
+- Maintain provider database systems and applications
 - Manage API integrations with external data sources
-- Ensure system uptime and data availability (99.5% SLA)
-- Implement data security controls and encryption
-- Manage backup and disaster recovery
-- Monitor system performance and optimization
+- Ensure system security and access controls
+- Support data backup and disaster recovery
+- Monitor system performance and availability
+- Implement system enhancements and updates
+- Troubleshoot technical issues and provide technical support
 
-**Accountability:** System availability; incident response times <4 hours
+**Associated Processes:**
+- System administration and maintenance
+- API integration and management
+- Data security and access control
+- System monitoring and performance
+- Disaster recovery and business continuity
 
----
-
-### Network Operations Manager
-**Responsibilities:**
-- Oversee daily provider data operations
-- Manage workflow queues and processing priorities
-- Monitor KPIs and performance metrics
-- Escalate operational issues
-- Coordinate between credentialing and provider relations teams
-- Generate operational reports and dashboards
-
-**Accountability:** On-time processing; KPI targets; queue management
+**Reporting:** Director of IT Operations
+**References:**
+- [SOURCE: HIPAA Security Rule]
+- [SOURCE: Client Technology Standards]
 
 ---
 
-### Quality Assurance Analyst
-**Responsibilities:**
-- Design and execute data quality test cases
-- Validate conformance to standards and specifications
-- Identify and document data quality issues
-- Recommend process improvements
-- Track metrics and trends
-- Conduct root cause analysis for defects
+### Role: External Stakeholders
 
-**Accountability:** Test coverage >90%; issue identification and resolution
+#### Providers
+- Submit initial credentialing information
+- Update demographic and credential information as changes occur
+- Respond to credentialing requests and verification inquiries
+- Maintain current licenses and certifications
+
+#### Third-Party Credentialing Vendors
+- Conduct primary source verification (PSV)
+- Perform background screening
+- Provide credentialing data and reports
+- Support re-credentialing processes
+
+#### Regulatory Bodies
+- Define credentialing and data standards
+- Conduct network audits and reviews
+- Issue compliance requirements and guidance
+- Monitor provider network adequacy
+
+#### Reference Sources
+- Verify provider credentials (licenses, certifications)
+- Provide background screening information
+- Confirm employment and clinical privileges
+- Report adverse actions and disciplinary issues
+
+#### Data Exchange Partners
+- Supply external provider data (NPPES, CAQH ProView, etc.)
+- Receive directory updates and provider information
+- Integrate with provider data systems via APIs
+- Support interoperability standards
 
 ---
 
-## Organizational Structure
+## Summary Table
 
-```
-Chief Medical Officer
-├── Credentialing Director
-│   ├── Credentialing Specialist (Primary Source Verification)
-│   └── Credentialing Coordinator (Documentation)
-├── Provider Relations Manager
-│   └── Provider Onboarding Coordinator
-├── Compliance Officer
-│   └── Compliance Analyst
-└── Network Operations Manager
-    ├── Data Governance Officer
-    ├── Quality Assurance Lead
-    └── IT Systems Administrator
-```
+| Stakeholder | Primary Responsibility | Key Processes | Reporting To |
+|---|---|---|---|
+| Provider Relations Manager | Provider recruitment & relationship management | Onboarding, communications, contract management | Director of Network Operations |
+| Credentialing Specialist | Credential verification & compliance | Credentialing, re-credentialing, PSV | Manager of Credentialing Operations |
+| Data Governance Officer | Data quality & governance oversight | Data audit, governance, master data management | Chief Data Officer |
+| Provider Data Administrator | Daily data operations & maintenance | Data entry, validation, directory maintenance | Manager of Provider Operations |
+| Network Medical Director | Clinical oversight & credentialing approval | Credential review, clinical assessment, adverse action | Chief Medical Officer |
+| Compliance Officer | Regulatory compliance monitoring | HIPAA compliance, regulatory reporting, audits | Chief Compliance Officer |
+| IT Systems Administrator | Technical infrastructure & systems | System administration, API management, security | Director of IT Operations |
 
 ---
 
-## Communication and Escalation
-
-**Weekly Sync:** Operations team reviews volume, turnaround times, and blockers  
-**Monthly Review:** Stakeholders review compliance metrics and quality reports  
-**Quarterly Business Review:** Executive review of strategy, risks, and improvements  
-**Escalation Path:** Issue → Team Lead → Department Manager → Executive Sponsor
+## Notes
+- Stakeholder roles are adapted from [SOURCE: NCQA Standards] and [SOURCE: CAQH CORE Standards].
+- Each stakeholder role requires appropriate access controls and audit trail monitoring per [SOURCE: HIPAA Security Rule].
+- Cross-functional collaboration is essential for maintaining provider data accuracy and compliance.
+- All staff involved in provider data management must complete HIPAA and data privacy training annually.

@@ -1,195 +1,432 @@
 # Data Sources
 
-## Overview
-Provider Data Management relies on internal and external data sources to maintain accurate, comprehensive provider information. These sources support onboarding, validation, enrichment, and verification workflows.
+## Purpose
+This section identifies and documents all internal and external data sources relevant to Provider Data Management. It describes the content, update frequency, ownership, integration methods, and compliance considerations for each source supporting provider data operations.
 
 ---
 
 ## Internal Data Sources
 
 ### Provider Management System (PMS)
-**Description:** Internal system of record for provider information  
-**Data Elements:** Provider ID, name, specialty, credentials, contact information, network status  
-**Update Frequency:** Real-time (on-demand), batch (daily)  
-**Ownership:** Network Operations Team  
-**Retention:** 7 years post-termination  
-**Access Controls:** Role-based; restricted to credentialing and operations staff  
+**Description:** Authoritative system of record for provider demographic and network information
+
+**Data Elements Provided:**
+- Provider ID (unique internal identifier)
+- Legal name, aliases, and practice names
+- NPI (National Provider Identifier)
+- Specialty and sub-specialty codes (NUCC taxonomy)
+- Practice locations and facility affiliations
+- Contact information (phone, fax, email)
+- Network status (Active, Inactive, Suspended, Terminated)
+- Contract dates and terms
+- Network assignment (medical group, facility, geographic region)
+- Languages spoken and accessibility information
+
+**Frequency of Updates:** Real-time for critical changes, daily batch for routine updates
+
+**Integration Method:** Direct database access, batch exports, API endpoints
+
+**Ownership:** Network Operations Team / Provider Data Administrator
+
+**Retention Policy:** 7 years post-termination per compliance requirements
+
+**Access Controls:** Role-based access control (RBAC); restricted to credentialing, operations, and compliance staff
+
+**Compliance Considerations:**
+- [SOURCE: HIPAA Privacy Rule] – Provider information is not considered PHI but must be protected
+- [SOURCE: NCQA Standards] – Primary source for provider network data
+- Audit trail required for all data modifications
+- Data backup and disaster recovery mandatory
 
 ---
 
 ### Credentialing Management System
-**Description:** Dedicated credentialing workflow and documentation repository  
-**Data Elements:** Credentialing decisions, verification results, supporting documentation, re-credentialing schedules  
-**Update Frequency:** Real-time during credentialing process  
-**Ownership:** Credentialing Department  
-**Retention:** 10 years per NCQA requirement  
-**Access Controls:** Role-based; restricted to credentialing specialists  
+**Description:** Dedicated system for credentialing workflow, verification results, and documentation storage
+
+**Data Elements Provided:**
+- Credentialing workflow status and decisions
+- Primary source verification results
+- Background screening reports and findings
+- Supporting credentialing documentation (scanned files, attestations)
+- Credential expiration dates and re-credentialing schedules
+- Adverse action records and investigation files
+- Credentialing decision rationale and approval signatures
+- Credentialing timeline tracking
+- Provider appeal and response documentation
+
+**Frequency of Updates:** Real-time during active credentialing processes
+
+**Integration Method:** Direct system access, batch exports for reporting
+
+**Ownership:** Credentialing Department / Credentialing Specialist
+
+**Retention Policy:** 10 years minimum per [SOURCE: NCQA Standards]; some states require longer retention
+
+**Access Controls:** Role-based; credentialing specialists only; medical director review access
+
+**Compliance Considerations:**
+- [SOURCE: NCQA Credentialing Standards] – Complete documentation required per 36-month cycle
+- [SOURCE: State Medical Board Requirements] – Proof of verification must be retained
+- Secure storage of sensitive background information
+- Provider access to credentialing file per regulatory requirements
 
 ---
 
-### Claims Processing System
-**Description:** Billing and adjudication system containing provider identifiers and payment information  
-**Data Elements:** NPI, provider ID, address, tax ID, payment method, claim volume metrics  
-**Update Frequency:** Daily batch  
-**Ownership:** Finance and Claims Team  
-**Retention:** 7 years per IRS requirements  
-**Access Controls:** Role-based; integrated with PMS for validation  
+### Internal Provider Database
+**Description:** Operational database containing current provider records for claims processing and directory access
+
+**Data Elements Provided:**
+- Provider ID and identifiers
+- Network status and enrollment date
+- Claims processing parameters (billing arrangement, payment method)
+- Specialty and taxonomy assignment
+- Location and facility information
+- Provider performance metrics
+- Member assignment information (if applicable)
+- Restricted provider flags and limitations
+
+**Frequency of Updates:** Real-time for status changes; daily batch for performance metrics
+
+**Integration Method:** Direct database connections, API endpoints, batch exports
+
+**Ownership:** Network Operations / Claims Team
+
+**Retention Policy:** 7 years per IRS and claims retention requirements
+
+**Access Controls:** Restricted to operations, claims, and authorized billing staff
+
+**Compliance Considerations:**
+- [SOURCE: HIPAA Security Rule] – Database encryption and access logging required
+- Data consistency with PMS and credentialing systems
+- Automated reconciliation processes
 
 ---
 
-### Member Portal Database
-**Description:** Consumer-facing directory containing published provider information  
-**Data Elements:** Provider name, specialty, location, languages spoken, accepting patients status, ratings/reviews  
-**Update Frequency:** Daily from PMS  
-**Ownership:** Member Services  
-**Retention:** Current data only; archival quarterly  
-**Access Controls:** Public read; restricted write from PMS only  
+### Member Portal and Directory Database
+**Description:** Member-facing consumer directory containing published provider information
 
----
+**Data Elements Provided:**
+- Provider name and credentials
+- Specialty and board certification display
+- Practice locations and affiliated facilities
+- Contact information (phone, address, website)
+- Languages spoken and accessibility features
+- Accepting new patients status
+- Hospital/facility affiliations
+- Board-certified status
+- Member ratings and feedback (where applicable)
 
-### Facility and Hospital Systems
-**Description:** Integration with hospital and health system EMR/credentialing systems  
-**Data Elements:** Provider credentials, clinical privileges, contract status, facility affiliations  
-**Update Frequency:** Real-time API sync or daily batch  
-**Ownership:** Hospital Relations Team  
-**Retention:** Per facility requirements (typically 3-5 years)  
-**Access Controls:** Facility-specific credentials and VPN  
+**Frequency of Updates:** Daily pull from authoritative PMS data
+
+**Integration Method:** Automated batch push from PMS; real-time API for urgent updates
+
+**Ownership:** Member Services / Digital Operations
+
+**Retention Policy:** Current data only; archival of historical versions quarterly
+
+**Access Controls:** Public read access for members; restricted administrative access
+
+**Compliance Considerations:**
+- [SOURCE: CMS Directory Requirements] – Accuracy standards (≥95%)
+- [SOURCE: ADA Accessibility Standards] – Accessible design and formats
+- Data freshness and timeliness monitoring
 
 ---
 
 ## External Data Sources
 
 ### NPPES (National Plan and Provider Enumeration System)
-**Description:** Federal database of NPI registrations and provider information  
-**Data Elements:** NPI, provider name, address, taxonomy code, practice location, enumerator contact info  
-**Update Frequency:** Weekly batch import  
-**Authority:** CMS (Centers for Medicare & Medicaid Services)  
-**Availability:** Public; accessed via REST API  
-**Cost:** Free  
-**Accuracy:** Primary source for NPI and address verification  
+**Description:** Federal CMS database of NPI registrations and provider identification
+
+**Data Elements Provided:**
+- NPI (National Provider Identifier) – 10-digit unique identifier
+- Provider name (legal and assumed names)
+- Primary business address and practice locations
+- NPI status (Active, Inactive, Deactivated)
+- Healthcare provider taxonomy code(s)
+- Contact information
+- Enumerator contact information
+
+**Frequency of Updates:** Weekly batch import and validation
+
+**Integration Method:** NPPES REST API with secure authentication
+
+**Authority:** Centers for Medicare & Medicaid Services (CMS)
+
+**Availability:** Public database; API access free
+
+**Cost:** Free (requires API registration)
+
+**Compliance Considerations:**
+- [SOURCE: CMS NPPES Guidelines] – Primary authoritative source for NPI validation
+- NPI is required for all network providers
+- Comparison against NPPES data annually minimum for accuracy verification
+
+**References:**
+- [SOURCE: CMS NPPES Documentation]
+- [SOURCE: HIPAA Administrative Simplification]
 
 ---
 
-### State Medical Boards
-**Description:** State-level licensing and disciplinary information repositories  
-**Data Elements:** License number, status, issue/expiration dates, disciplinary actions, specialty credentials  
-**Update Frequency:** Quarterly or per-request for verification  
-**Authority:** State regulatory bodies  
-**Access:** Varies by state; some public portals, others require fee-based subscriptions  
-**Cost:** $0-500 per state per year  
-**Usage:** Primary source verification for license validation  
+### State Medical Board Licensure Databases
+**Description:** State-level regulatory databases containing provider licensure and disciplinary information
+
+**Data Elements Provided:**
+- License number and status (Active, Expired, Suspended, Revoked)
+- Issue and expiration dates
+- Specialty license(s) and limitations
+- Disciplinary actions and complaints
+- Malpractice settlements (in some states)
+- Continuing medical education compliance
+- License verification method (public portal access)
+
+**Frequency of Updates:** Quarterly formal verification; real-time for credentialing events
+
+**Integration Method:** Manual public portal access, automated feeds (where available), third-party aggregators
+
+**Authority:** Individual state medical boards / regulatory agencies
+
+**Access Approach:** Varies by state; public web portals, subscription services, or credentialing vendors
+
+**Cost:** Free (public portals) to $500+/state/year (subscription services)
+
+**Compliance Considerations:**
+- [SOURCE: NCQA Standards] – Primary source verification (PSV) required for credentialing
+- [SOURCE: State Medical Board Requirements] – Mandatory for network participation
+- Documentation of verification attempts and results required
+- Some states have specific verification requirements or timelines
+
+**References:**
+- [SOURCE: Federation of State Medical Boards (FSMB)]
+- [SOURCE: State-specific Medical Board Regulations]
 
 ---
 
-### DEA (Drug Enforcement Administration)
-**Description:** Federal database of controlled substance prescriber registrations  
-**Data Elements:** DEA registration number, provider name, address, status (active/inactive), specialties  
-**Update Frequency:** Real-time API (subscription required)  
-**Authority:** U.S. Department of Justice  
-**Access:** Fee-based subscription service  
-**Cost:** $1,000-3,000 per year  
-**Usage:** Verify prescribing authority and controlled substance eligibility  
+### DEA (Drug Enforcement Administration) Database
+**Description:** Federal database of controlled substance prescriber registrations and authority
+
+**Data Elements Provided:**
+- DEA registration number
+- Provider name and address
+- Registration status (Active, Revoked, Suspended, Expired)
+- Registrant type (physician, PA, NP, etc.)
+- Prescribing authority status
+- Dispensing authority (if applicable)
+- Registration issue and expiration dates
+- Special registrations (research, methadone, etc.)
+
+**Frequency of Updates:** Real-time API (subscription required); manual verification available
+
+**Integration Method:** DEA Practitioner Verification Service (secure API), manual CSOS lookup
+
+**Authority:** U.S. Department of Justice, Drug Enforcement Administration
+
+**Access Approach:** Fee-based subscription service or free manual lookup via CSOS
+
+**Cost:** $1,000-3,000/year for API access; free for manual lookups (limited transactions)
+
+**Compliance Considerations:**
+- [SOURCE: DEA Requirements] – Verification required for all prescribers
+- DEA registration affects network participation eligibility (especially for specialty pharmacies)
+- Expiration tracking critical for credentialing re-credentialing cycles
+- Immediate notification required for DEA registration changes
+
+**References:**
+- [SOURCE: DEA Practitioner Verification Service]
+- [SOURCE: CMS PECOS]
 
 ---
 
-### Medical Specialty Boards
-**Description:** Board certification and specialty credentialing repositories  
-**Data Elements:** Certification status, issue/expiration dates, specialty, sub-specialty, board maintenance status  
-**Update Frequency:** Quarterly per board; real-time for FCVS (Federation Credentials Verification Service)  
-**Authority:** American Board of Medical Specialties (ABMS) and specialty-specific boards  
-**Access:** FCVS portal (subscription) or individual board portals  
-**Cost:** $50-200 per provider verification; $2,000-5,000 for FCVS subscription  
-**Usage:** Verify board certification claims in credentialing  
+### Medical Specialty Board Certifications
+**Description:** Specialty board certification and maintenance of certification tracking databases
+
+**Data Elements Provided:**
+- Certification status (Certified, Recertifying, Lapsed, Not Certified)
+- Specialty and sub-specialty designations
+- Issue and expiration dates
+- Maintenance of Certification (MOC) completion status
+- Board name and certification number
+- Specialty-specific requirements and limitations
+
+**Frequency of Updates:** Quarterly per board; real-time for Federation Credentials Verification Service (FCVS)
+
+**Integration Method:** ABMS Federation Credentials Verification Service (FCVS) API, individual board portals, credentialing vendors
+
+**Authority:** American Board of Medical Specialties (ABMS), specialty-specific boards (e.g., American Board of Internal Medicine)
+
+**Access Approach:** FCVS subscription (recommended), individual board lookups
+
+**Cost:** $50-200 per verification; $2,000-5,000+ for FCVS/credentialing vendor subscriptions
+
+**Compliance Considerations:**
+- [SOURCE: NCQA Standards] – Board certification verification required per specialty network requirements
+- Board certified status affects network status and specialist designation
+- Maintenance of Certification requirements vary by specialty
+- Gap in board certification may trigger re-credentialing or suspension
+
+**References:**
+- [SOURCE: ABMS Federation Credentials Verification Service]
+- [SOURCE: Specialty Board Websites]
 
 ---
 
-### CAQH CORE Registry
-**Description:** Centralized Online Regulatory and Eligibility (CORE) system for provider credentialing data  
-**Data Elements:** Credentialing information, provider demographics, licenses, DEA, NPI, insurance verification, malpractice history  
-**Update Frequency:** Real-time (provider-maintained)  
-**Authority:** CAQH (Council for Affordable Quality Healthcare)  
-**Access:** Web portal with secure login  
-**Cost:** $0 (provider-side); integration fees for payers ($500-2,000/year)  
-**Usage:** Centralized source for provider self-attested credentialing data and history  
+### CAQH CORE (Centralized Online Regulatory and Eligibility)
+**Description:** Centralized provider credentialing data repository managed by Council for Affordable Quality Healthcare
+
+**Data Elements Provided:**
+- Provider-attested demographic information
+- License and certification details
+- DEA and NPI information
+- Insurance verification and malpractice history summary
+- Education and training credentials
+- Hospital privileges summary
+- Application attestations and signatures
+- Provider approval for data sharing
+- Historical credentialing information and prior verifications
+
+**Frequency of Updates:** Real-time (provider-maintained within CAQH); API feeds to authorized users
+
+**Integration Method:** CAQH CORE web portal, secure API integration, credentialing vendor connectors
+
+**Authority:** CAQH (Council for Affordable Quality Healthcare) – Multi-payer collaborative
+
+**Access Approach:** Web portal login or API integration with secure credentials
+
+**Cost:** Free for providers; $500-2,000/year for payer/credentialing organization integration
+
+**Compliance Considerations:**
+- [SOURCE: CAQH CORE Standards] – Industry standard for centralized credentialing data
+- Reduces duplication of provider credentialing submissions
+- Provider authorization required for data access and use
+- Supports streamlined re-credentialing processes
+
+**References:**
+- [SOURCE: CAQH CORE Standards and Documentation]
 
 ---
 
 ### National Directory of Healthcare Providers & Services (NDH)
-**Description:** Federal directory of healthcare provider information  
-**Data Elements:** Provider credentials, addresses, specialties, facility affiliations, care team structures  
-**Update Frequency:** Real-time API submissions  
-**Authority:** CMS (newly implemented)  
-**Access:** REST API with authentication  
-**Cost:** Integration costs only; data submission free  
-**Usage:** Publish provider data to federal directory for member access  
+**Description:** Federal directory of healthcare provider information established under CMS regulations
+
+**Data Elements Provided:**
+- Provider credentials and qualifications
+- Practice locations and contact information
+- Specialties and care team relationships
+- Insurance acceptance information
+- Languages and accessibility services
+- Hospital and facility affiliations
+- Care coordination and referral information
+
+**Frequency of Updates:** Real-time API submissions; distributed to multiple systems
+
+**Integration Method:** FHIR-compliant REST APIs with OAuth 2.0 authentication
+
+**Authority:** Centers for Medicare & Medicaid Services (CMS)
+
+**Access Approach:** Certified FHIR API integration; testing environment available
+
+**Cost:** Integration costs only; data submission free for covered entities
+
+**Compliance Considerations:**
+- [SOURCE: 21st Century Cures Act] – Mandatory provider directory participation
+- FHIR interoperability standards compliance required
+- Real-time data accuracy and update requirements
+- National directory access for consumers and care coordination
+
+**References:**
+- [SOURCE: CMS NDH Technical Documentation]
+- [SOURCE: FHIR Provider Directory Standards]
 
 ---
 
-### Malpractice Insurance Carriers
-**Description:** Professional liability insurance verification sources  
-**Data Elements:** Coverage amounts, policy status, claims history, carrier information  
-**Update Frequency:** Annual verification or per request  
-**Authority:** Insurance companies; accessed via request letters  
-**Access:** Manual verification process or automated feeds where available  
-**Cost:** Staff time and postage  
-**Usage:** Verify malpractice insurance requirements for network participation  
+### Professional Liability Insurance Carriers
+**Description:** Insurance company records of provider malpractice insurance coverage and claims
+
+**Data Elements Provided:**
+- Policy holder name and NPI
+- Coverage limits (per claim, annual aggregate)
+- Policy status (Active, Canceled, Lapsed, Expired)
+- Claims history summary (number and outcome of claims)
+- Loss runs and claims reporting
+- Tail coverage information
+- Carrier contact and policy information
+
+**Frequency of Updates:** Annual verification standard; some carriers provide real-time feeds
+
+**Integration Method:** Manual verification letters, automated feeds (where available), third-party vendors
+
+**Authority:** Commercial insurance carriers
+
+**Access Approach:** Verification letter requests, carrier databases, credentialing vendors
+
+**Cost:** Staff time for manual verification; vendor fees if using automated services
+
+**Compliance Considerations:**
+- [SOURCE: Network Participation Requirements] – Malpractice insurance required for most specialty providers
+- Minimum coverage amounts vary by specialty and state
+- Claims history review for adverse findings
+- Tail coverage verification at termination
+
+**References:**
+- [SOURCE: Professional Liability Insurance Standards]
+- [SOURCE: Client Network Requirements]
 
 ---
 
-### AMA PECOS (Physician Enrollment, Chain, and Ownership System)
-**Description:** CMS system tracking Medicare provider enrollment and ownership interests  
-**Data Elements:** Medicare enrollment status, addresses, tax IDs, ownership relationships, adverse actions  
-**Update Frequency:** Real-time (CMS-maintained); downloaded weekly  
-**Authority:** CMS  
-**Access:** PECOS portal (credential-based); data download files  
-**Cost:** Free (requires Medicare enrollment)  
-**Usage:** Verify Medicare enrollment status and identify ownership compliance issues  
+### CMS PECOS (Physician Enrollment, Chain, and Ownership System)
+**Description:** CMS system tracking Medicare provider enrollment status and ownership interests
+
+**Data Elements Provided:**
+- Medicare enrollment status (Enrolled, Opt-out, Applicant, Revoked)
+- Tax Identification Number (TIN)
+- Individual and organizational ownership interests
+- Practice address and contact information
+- Authorized official designations
+- Adverse actions and exclusions
+- Revalidation due dates
+
+**Frequency of Updates:** Real-time CMS database; downloaded weekly for batch analysis
+
+**Integration Method:** PECOS portal access, batch download files, EDI submissions
+
+**Authority:** Centers for Medicare & Medicaid Services (CMS)
+
+**Access Approach:** PECOS portal (requires Medicare enrollment credentials)
+
+**Cost:** Free for Medicare-enrolled providers; no additional fees
+
+**Compliance Considerations:**
+- [SOURCE: CMS Medicare Enrollment Requirements] – Critical for Medicare network participation
+- Adverse actions in PECOS trigger network termination requirements
+- Ownership disclosures required under CMS regulations
+- Re-validation cycles monitored (5-year intervals)
+
+**References:**
+- [SOURCE: CMS PECOS Documentation]
+- [SOURCE: CMS Medicare Participation Rules]
 
 ---
 
-## Data Source Integration Matrix
+## Data Source Integration and Prioritization
 
-| Data Element | Source | Frequency | Primary Use |
-|---|---|---|---|
-| NPI | NPPES | Weekly | Network registration, claims processing |
-| License | State Boards | Quarterly | Credentialing verification, compliance |
-| DEA Registration | DEA | Real-time | Prescribing authority verification |
-| Board Certification | ABMS/FCVS | Quarterly | Specialty credential verification |
-| Malpractice Insurance | Carriers | Annual | Coverage verification |
-| Medicare Status | PECOS | Weekly | Network eligibility |
-| Provider Address | NPPES, Facility Systems | Weekly | Directory accuracy |
-| Network Status | Internal PMS | Real-time | Claims processing, member access |
-| Credentialing History | CAQH CORE | Real-time | Prior verification data |
+### Source Priority for Data Conflicts
+1. **Primary Sources** (official issuers): State Medical Boards, DEA, Specialty Boards, CMS PECOS
+2. **Aggregated Sources** (curated): CAQH CORE, NPPES, NDH
+3. **Internal Systems** (authoritative for network): PMS, Credentialing System
+4. **Secondary Sources** (supporting): Insurance carriers, Facility Systems
+5. **Provider Self-Attested** (verification pending): Application forms, Provider Portal data
 
----
+### Integration Standards
+- All external integrations use encrypted connections ([SOURCE: HIPAA Security Rule] – HTTPS/TLS 1.2+)
+- API authentication via OAuth 2.0 or equivalent; API keys stored in secure vaults
+- Role-based access controls enforced at individual data element level
+- Comprehensive audit logging of all data source access and modifications
+- HIPAA Business Associate Agreements (BAAs) required for all vendor data sources
+- Data retention policies aligned with regulatory retention requirements (7-10 years minimum)
 
-## Data Quality Governance
-
-**Source Prioritization:**
-1. Primary sources (state boards, DEA, specialty boards)
-2. Aggregated sources (CAQH, NPPES)
-3. Internal systems (PMS, facility systems)
-4. Provider self-attested data (verification forms)
-
-**Discrepancy Resolution:**
-- Prioritize primary source data when discrepancies exist
-- Contact provider for clarification within 5 business days
-- Document resolution rationale
-- Update internal systems with corrected data
-
-**Refresh Cycles:**
-- Critical data (licenses, DEA): Quarterly minimum; real-time for re-credentialing
-- Supporting data (addresses, phone): Weekly minimum
-- Enrichment data (board cert, malpractice): Annual minimum
-- Real-time data: Continuous for API-based sources
-
----
-
-## Security and Compliance
-
-- All external integrations use encrypted connections (HTTPS/TLS)
-- API keys and credentials stored in secure vaults
-- Access controls enforced at role and data-element levels
-- Audit logs maintained for all data source access
-- HIPAA Business Associate Agreements (BAAs) required for all vendors
-- Data retention policies aligned with regulatory requirements (7-10 years)
+**References:**
+- [SOURCE: HIPAA Privacy Rule]
+- [SOURCE: HIPAA Security Rule]
+- [SOURCE: HL7 FHIR Standards]
+- [SOURCE: NCQA Standards]
+- [SOURCE: Client Data Security Standards]
